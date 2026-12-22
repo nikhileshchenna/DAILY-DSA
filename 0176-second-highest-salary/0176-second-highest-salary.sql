@@ -1,0 +1,1 @@
+with subtable as (select salary, dense_rank() over(order by salary desc) as ranking from Employee) select max(salary) as SecondHighestSalary from subtable where ranking = 2;
