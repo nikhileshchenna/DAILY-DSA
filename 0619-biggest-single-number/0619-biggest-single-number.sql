@@ -1,0 +1,1 @@
+with subtable as (select num,count(*) as cnt from MyNumbers group by (num) order by num desc) select max(num) as num from subtable where cnt = 1;
