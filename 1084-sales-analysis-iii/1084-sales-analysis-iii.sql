@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select t1.product_id,t1.product_name from Product t1 join Sales t2 on t1.product_id = t2.product_id group by t1.product_id  having min(t2.sale_date)>='2019-01-01' and max(sale_date)<='2019-03-31';
