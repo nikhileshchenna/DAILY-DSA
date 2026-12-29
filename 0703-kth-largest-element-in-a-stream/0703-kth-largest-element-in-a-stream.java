@@ -1,8 +1,8 @@
 class KthLargest {
     ArrayList<Integer> ll = new ArrayList<>();
-    int sz = 0;
+    int t = 0;
     public KthLargest(int k, int[] nums) {
-        sz = k;
+        t = k;
         Arrays.sort(nums);
         for(int i : nums){
             ll.add(i);
@@ -10,27 +10,20 @@ class KthLargest {
     }
     
     public int add(int val) {
-         int l = 0;
-         int r = ll.size();
-        
-         while(l<r){
+        int l = 0;
+        int r = ll.size()-1;
+        while(l<=r){
             int mid = l+(r-l)/2;
-            if(ll.get(mid)==val){
-                ll.add(mid,val);
-                return ll.get(ll.size()-sz);
-            }
-           else if(val<ll.get(mid)){
-                r = mid;
+            if(val<=ll.get(mid)){
+                r = mid-1;
             }
             else{
                 l = mid+1;
             }
-         }
-         ll.add(l,val);
-         return ll.get(ll.size()-sz);
-         
+        }
+        ll.add(l,val);
 
-
+        return ll.get(ll.size()-t);
     }
 }
 
