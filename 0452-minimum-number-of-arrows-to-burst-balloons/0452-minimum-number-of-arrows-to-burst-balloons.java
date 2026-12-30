@@ -12,7 +12,8 @@ class Solution {
         int shotarrow = points[0][1];
         for(int i=1;i<points.length;i++){
             if(points[i][0]<=shotarrow){
-                continue;
+                shotarrow = Math.min(points[i][1],shotarrow);
+                // continue;
             }
             else{
                 shotarrow = points[i][1];
